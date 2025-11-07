@@ -1,5 +1,7 @@
 package ru.yandexpraktikum.blechat.presentation.scanner
 
+import android.Manifest
+import androidx.annotation.RequiresPermission
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -45,6 +47,7 @@ class ScannedDevicesViewModel @Inject constructor(
         ScannedDevicesState()
     )
 
+    @RequiresPermission(Manifest.permission.BLUETOOTH_CONNECT)
     fun onEvent(event: ScannedDevicesEvent) {
         when (event) {
             is ScannedDevicesEvent.ToggleAdvertising -> {

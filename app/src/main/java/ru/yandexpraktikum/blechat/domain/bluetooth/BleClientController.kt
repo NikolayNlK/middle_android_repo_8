@@ -1,5 +1,7 @@
 package ru.yandexpraktikum.blechat.domain.bluetooth
 
+import android.Manifest
+import androidx.annotation.RequiresPermission
 import kotlinx.coroutines.flow.StateFlow
 import ru.yandexpraktikum.blechat.domain.model.ScannedBluetoothDevice
 
@@ -14,6 +16,7 @@ interface BleClientController {
     fun startScan()
     fun stopScan()
 
+    @RequiresPermission(Manifest.permission.BLUETOOTH_CONNECT)
     fun connectToDevice(device: ScannedBluetoothDevice): Boolean
 
     suspend fun sendMessage(message: String, deviceAddress: String): Boolean
